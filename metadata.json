@@ -1,0 +1,6 @@
+{
+  "name": "IronRise",
+  "description": "An original RPG-style fitness tracker with daily quests, workouts, nutrition, progress tracking, and character stats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

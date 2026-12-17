@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">IronRise</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_workout">Workout</string>
+    <string name="nav_diet">Diet</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_profile">Profile</string>
+    <string name="onboarding_title">Forge Your Profile</string>
+    <string name="onboarding_subtitle">Set up your baseline stats and training path</string>
+    <string name="btn_continue">Continue</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_begin_journey">Begin Journey</string>
+    <string name="daily_quests">Today\'s Quests</string>
+    <string name="quest_workout">Complete Today\'s Workout</string>
+    <string name="quest_steps">Hit Daily Steps Target</string>
+    <string name="quest_water">Hydration Goal</string>
+    <string name="quest_meals">Log Daily Meals</string>
+    <string name="player_card">Player Card</string>
+    <string name="core_attributes">Core Attributes</string>
+    <string name="ai_coach_title">AI Coach</string>
+    <string name="weekly_chest_title">Weekly Reward Chest</string>
+    <string name="achievements_title">Achievements</string>
+    <string name="daily_reminders_title">Daily Reminders</string>
+    <string name="delete_my_account">Delete My Account</string>
+</resources>

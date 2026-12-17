@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "IronRise RPG user profile, baseline biometrics, training configuration, XP, streak, stats, and reminder preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "name": { "type": "string", "description": "Display name." },
+        "age": { "type": "integer", "description": "User age in years." },
+        "gender": { "type": "string", "description": "Gender selection for BMR/safety calculations." },
+        "heightCm": { "type": "number", "description": "Height in centimeters." },
+        "weightKg": { "type": "number", "description": "Current body weight in kilograms." },
+        "goalWeightKg": { "type": "number", "description": "Target body weight in kilograms." },
+        "goal": { "type": "string", "description": "FitnessGoal enum name." },
+        "fitnessLevel": { "type": "string", "description": "FitnessLevel enum name." },
+        "equipment": { "type": "string", "description": "EquipmentType enum name." },
+        "daysPerWeek": { "type": "integer", "description": "Scheduled training days per week (1..7)." },
+        "foodPreference": { "type": "string", "description": "FoodPreference enum name." },
+        "injuries": { "type": "string", "description": "Reported injuries or limitations." },
+        "totalXp": { "type": "integer", "description": "Total accumulated XP." },
+        "currentStreak": { "type": "integer", "description": "Current active streak in days." },
+        "bestStreak": { "type": "integer", "description": "Best achieved streak in days." },
+        "lastActiveDate": { "type": "string", "description": "ISO date of last streak activity." },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether onboarding is complete." },
+        "strengthBonus": { "type": "integer", "description": "Earned Strength stat points." },
+        "staminaBonus": { "type": "integer", "description": "Earned Stamina stat points." },
+        "agilityBonus": { "type": "integer", "description": "Earned Agility stat points." },
+        "disciplineBonus": { "type": "integer", "description": "Earned Discipline stat points." },
+        "difficultyModifier": { "type": "integer", "description": "Adaptive workout difficulty offset." },
+        "completedWorkoutsCount": { "type": "integer", "description": "Total workouts completed." },
+        "pregnantOrBreastfeeding": { "type": "boolean", "description": "Nutrition safety flag disabling calorie deficit." },
+        "reminderEnabled": { "type": "boolean", "description": "Whether daily reminder notifications are enabled." },
+        "reminderHour": { "type": "integer", "description": "Reminder hour of day (0..23)." },
+        "reminderMinute": { "type": "integer", "description": "Reminder minute of hour (0..59)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "name", "age", "gender", "heightCm", "weightKg", "goalWeightKg",
+        "goal", "fitnessLevel", "equipment", "daysPerWeek", "foodPreference",
+        "injuries", "totalXp", "currentStreak", "bestStreak", "lastActiveDate",
+        "onboardingCompleted", "strengthBonus", "staminaBonus", "agilityBonus",
+        "disciplineBonus", "difficultyModifier", "completedWorkoutsCount",
+        "pregnantOrBreastfeeding", "createdAt", "updatedAt"
+      ]
+    },
+    "DailyActivity": {
+      "title": "DailyActivity",
+      "description": "Daily 4-quest completion status, steps, hydration, and rest-day state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "workoutDone": { "type": "boolean" },
+        "stepsDone": { "type": "boolean" },
+        "waterDone": { "type": "boolean" },
+        "mealsDone": { "type": "boolean" },
+        "restDayDone": { "type": "boolean" },
+        "stepsCount": { "type": "integer" },
+        "waterMl": { "type": "integer" },
+        "streakAwarded": { "type": "boolean" },
+        "fullDayBonusAwarded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "date", "workoutDone", "stepsDone", "waterDone", "mealsDone",
+        "restDayDone", "stepsCount", "waterMl", "streakAwarded", "fullDayBonusAwarded",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed workout session history entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "title": { "type": "string" },
+        "focusArea": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "exercisesSummary": { "type": "string" },
+        "xpEarned": { "type": "integer" },
+        "clientTimestampMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "date", "title", "focusArea", "durationMinutes",
+        "exercisesSummary", "xpEarned", "clientTimestampMs", "createdAt", "updatedAt"
+      ]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Logged meal entry with calories and macros.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "mealType": { "type": "string" },
+        "name": { "type": "string" },
+        "calories": { "type": "integer" },
+        "proteinGrams": { "type": "integer" },
+        "carbsGrams": { "type": "integer" },
+        "fatGrams": { "type": "integer" },
+        "portionLabel": { "type": "string" },
+        "xpEarned": { "type": "integer" },
+        "clientTimestampMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "date", "mealType", "name", "calories", "proteinGrams",
+        "carbsGrams", "fatGrams", "portionLabel", "xpEarned", "clientTimestampMs",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "WeightLog": {
+      "title": "WeightLog",
+      "description": "Weight weigh-in entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "note": { "type": "string" },
+        "clientTimestampMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "weightKg", "note", "clientTimestampMs", "createdAt", "updatedAt"]
+    },
+    "BodyMeasurement": {
+      "title": "BodyMeasurement",
+      "description": "Body circumference measurement record in cm.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "waistCm": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "hipsCm": { "type": "number" },
+        "armsCm": { "type": "number" },
+        "thighsCm": { "type": "number" },
+        "clientTimestampMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "date", "waistCm", "chestCm", "hipsCm", "armsCm", "thighsCm",
+        "clientTimestampMs", "createdAt", "updatedAt"
+      ]
+    },
+    "AchievementUnlock": {
+      "title": "AchievementUnlock",
+      "description": "Unlocked RPG achievement milestone.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "achievementId": { "type": "string" },
+        "unlockedDate": { "type": "string" },
+        "xpAwarded": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "achievementId", "unlockedDate", "xpAwarded", "createdAt", "updatedAt"]
+    },
+    "RewardChestClaim": {
+      "title": "RewardChestClaim",
+      "description": "Weekly RPG reward chest claim record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "weekKey": { "type": "string" },
+        "xpAwarded": { "type": "integer" },
+        "claimedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "weekKey", "xpAwarded", "claimedDate", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private RPG profile owned by authenticated userId."
+    },
+    "/users/{userId}/dailyActivities/{activityId}": {
+      "schema": { "$ref": "#/entities/DailyActivity" },
+      "description": "Daily quest, steps, water, and rest-day logs keyed by ISO date."
+    },
+    "/users/{userId}/workoutLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Completed workout sessions owned by userId."
+    },
+    "/users/{userId}/mealLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "Logged meal entries owned by userId."
+    },
+    "/users/{userId}/weightLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WeightLog" },
+      "description": "Weight trend logs owned by userId."
+    },
+    "/users/{userId}/bodyMeasurements/{logId}": {
+      "schema": { "$ref": "#/entities/BodyMeasurement" },
+      "description": "Body circumference logs owned by userId."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementUnlock" },
+      "description": "Unlocked RPG achievement milestones owned by userId."
+    },
+    "/users/{userId}/rewardChests/{weekKey}": {
+      "schema": { "$ref": "#/entities/RewardChestClaim" },
+      "description": "Claimed weekly reward chests keyed by YYYY-Www owned by userId."
+    }
+  }
+}
